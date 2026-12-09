@@ -1,8 +1,16 @@
-module.exports = {
-    SECRET_KEY: "LOGIN",
-    EXP_JWT: '1d',
-    Host: "smtp.sparkpostmail.com",
-    Port: 587,
-    Username: "SMTP_Injection",
-    Password: "f288425c8285a0ca2522879c16c959cb5b8e6a74"
+function requiredEnv(name) {
+  const value = process.env[name];
+  if (!value) {
+    throw new Error(`Missing required environment variable: ${name}`);
+  }
+  return value;
 }
+
+module.exports = {
+  SECRET_KEY: requiredEnv('JWT_SECRET'),
+  EXP_JWT: process.env.JWT_EXPIRES_IN || '1d',
+  Host: process.env.SMTP_HOST || 'smtp.sparkpostmail.com',
+  Port: Number(process.env.SMTP_PORT || 587),
+  Username: process.env.SMTP_USERNAME,
+  Password: process.env.SMTP_PASSWORD
+};
